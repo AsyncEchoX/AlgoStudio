@@ -133,5 +133,5 @@ export function rectangular(rows: Atom[][], name = 'matrix') {
 
 export function fitsInt(x: number) {
   ensure(x >= -2147483648 && x <= 2147483647, '当前输入会导致 Java int 溢出，请缩小数值。')
-  return x
+  return x === 0 ? 0 : x
 }
