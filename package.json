@@ -1,0 +1,47 @@
+{
+  "name": "algostudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AlgoStudio 算法动画实验室与 Java 调试工作台",
+  "author": "AlgoStudio",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc -b",
+    "build": "npm run typecheck && vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:electron": "node scripts/electron-smoke.mjs",
+    "desktop": "electron .",
+    "runtime": "node scripts/runtime.mjs",
+    "package:win": "electron-builder --win nsis zip --x64 --publish never",
+    "format:check": "prettier --check src/engine src/components electron scripts"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "lucide-react": "^0.577.0",
+    "monaco-editor": "^0.55.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "ws": "^8.19.0",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.10.13",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "overrides": {
+    "dompurify": "3.5.2"
+  }
+}
