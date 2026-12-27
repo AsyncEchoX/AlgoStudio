@@ -16,10 +16,12 @@
     "desktop": "electron .",
     "runtime": "node scripts/runtime.mjs",
     "package:win": "electron-builder --win nsis zip --x64 --publish never",
-    "format:check": "prettier --check src/engine src/components electron scripts"
+    "format:check": "prettier --check src/engine src/components electron scripts",
+    "test:java": "tsx scripts/java-check.ts"
   },
   "dependencies": {
-    "@monaco-editor/react": "^4.7.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
     "lucide-react": "^0.577.0",
     "monaco-editor": "^0.55.1",
     "react": "^19.2.4",

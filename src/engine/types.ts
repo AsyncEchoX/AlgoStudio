@@ -1,9 +1,41 @@
 export type Atom = number | string | boolean | null
 export type Json = Atom | Json[] | { [key: string]: Json }
-export type Kind = 'array' | 'string' | 'list' | 'doubly' | 'stack' | 'queue' | 'deque' | 'hash' | 'tree' | 'heap' | 'graph' | 'adjacency' | 'dp' | 'matrix' | 'recursion' | 'calls' | 'union' | 'trie' | 'segment'
-export interface NodeItem { id: string; label: string; detail?: string }
-export interface Edge { from: string; to: string; label?: string; directed?: boolean; active?: boolean }
+export type Kind =
+  | 'array'
+  | 'string'
+  | 'list'
+  | 'doubly'
+  | 'stack'
+  | 'queue'
+  | 'deque'
+  | 'hash'
+  | 'tree'
+  | 'heap'
+  | 'graph'
+  | 'adjacency'
+  | 'dp'
+  | 'matrix'
+  | 'recursion'
+  | 'calls'
+  | 'union'
+  | 'trie'
+  | 'segment'
+export interface NodeItem {
+  id: string
+  label: string
+  detail?: string
+}
+export interface Edge {
+  from: string
+  to: string
+  label?: string
+  directed?: boolean
+  active?: boolean
+}
 export interface View {
+  chart?: 'bars'
+  pivot?: number
+  identities?: number[]
   title: string
   kind: Kind
   /** 序列 / 层序树，null 为树空节点；数组键使用从 0 开始的下标 */
@@ -25,7 +57,21 @@ export interface View {
   rowLabels?: string[]
   colLabels?: string[]
 }
-export type Operation = 'init' | 'compare' | 'swap' | 'read' | 'write' | 'move' | 'update' | 'push' | 'pop' | 'call' | 'return' | 'visit' | 'transition' | 'done'
+export type Operation =
+  | 'init'
+  | 'compare'
+  | 'swap'
+  | 'read'
+  | 'write'
+  | 'move'
+  | 'update'
+  | 'push'
+  | 'pop'
+  | 'call'
+  | 'return'
+  | 'visit'
+  | 'transition'
+  | 'done'
 export interface Step {
   op: Operation
   /** 完整 Solution 源码行号，1 起 */
@@ -55,7 +101,7 @@ export interface Lesson {
   /** 每个有意义源代码行对应的解释，键从 1 开始 */
   lines: Record<number, string>
   principle: string
-  variables: Record<string,string>
+  variables: Record<string, string>
   invariant: string
   /** DP 专题 5 步 */
   dp?: [string, string, string, string, string]
