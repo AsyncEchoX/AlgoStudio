@@ -75,6 +75,13 @@ export function ensure(test: unknown, message: string): asserts test {
 }
 
 function checkType(value: Json, type: string, name: string): void {
+  if (type === 'TreeNode') {
+    ensure(Array.isArray(value), name + ' 应为层序数组，空子节点使用 null。')
+    for (let i = 0; i < value.length; i++) {
+      if (value[i] !== null) checkType(value[i], 'int', name + '[' + i + ']')
+    }
+    return
+  }
   if (type === 'ListNode') type = 'int[]'
   if (type.endsWith('[]')) {
     ensure(Array.isArray(value), name + ' 应为数组。')
